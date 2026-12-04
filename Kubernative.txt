@@ -218,3 +218,47 @@ Placeholder							Example
 	- eksctl → Create and manage EKS clusters.
 	- aws eks → Manage AWS EKS configuration.
 	- kubectl → Manage Kubernetes resources.
+
+==> to access configuration files
+	$ cat ~/.kube/config
+
+
+
+Kubernatives Services
+======================
+==>services is sued to expose PODS
+   -> Cluster IP
+   -> Node Ports
+   -> Load Balancer 
+
+Cluster IP
+================
+-> POD is a short lived Object
+
+-> If POD is damaged/deleted/crashed then k8s will replace that with a new POD (Self Healing)
+
+-> When POD is re created IP will change ( It is not recommended to access Pods using POD IP)
+
+-> Cluster IP service is used to link all PODS in single IP
+
+-> Cluster IP is a static IP to access pods
+
+-> Using Cluster IP we can access pods only within the cluster
+
+NodePort Service 
+=================
+--> NodePort service is used to expose our pods outside the cluster.
+
+--> Using NodePort we can access our app with worker node Public IP address.
+
+--> When we use Worker Node Public IP to access our pod then all requests will go to same worker node (Burden will be increased on the node)
+
+--> To distribute load to multiple worker nodes we will use Load Balancer service
+
+
+Load Balancer Service 
+======================
+
+--> It is used to expose our pods outside cluster using AWS LoadBalancer
+
+--> When we access load balancer url, requests will be distributed to all pods running in all worker nodes.
