@@ -1,3 +1,220 @@
-hhh
-jkdnkjzn
-nkznd
+Kubernative
+============
+==>it is free and open source
+==>Developed by google and curently maintained by cncf (cloud native computing fondation)->go programing lang used to maintain this
+==>kubernative is orchestration platform
+==>used to manage container (create,start,stop,scale-up,scale-down)
+==>it provides framework for managing the complex task for deplaoying,scaling and 
+operating application in containers.
+
+================================================================================
+
+                            KUBERNETES ARCHITECTURE
+
+================================================================================
+
+
+
++-------+       +--------------------------------------------------------------+
+
+|  UI   | ----> |                        Control Plane                         |
+
++-------+       |                                                              |
+
+                |  +------------+  +-----------+  +--------------------+  +--+ |
+
++-------+       |  | API Server |  | Scheduler |  | Controller-Manager |  |et| |
+
+|  CLI  | ----> |  +------------+  +-----------+  +--------------------+  |cd| |
+
++-------+       +--------------------------------------------------------------+
+
+                                 |                |
+
+                     +-----------+                +-----------+
+
+                     v                                        v
+
++----------------------------------------+  +----------------------------------------+
+
+|             Worker Node 1              |  |             Worker Node 2              |
+
+|                                        |  |                                        |
+
+| +----------+ +----------+ +----------+ |  | +----------+ +----------+ +----------+ |
+
+| |  Pod 1   | |  Pod 2   | |  Pod 3   | |  | |  Pod 1   | |  Pod 2   | |  Pod 3   | |
+
+| |          | |          | |          | |  | |          | |          | | [Cont 1] | |
+
+| | [Cont 1] | |          | | [Cont 1] | |  | | [Cont 1] | | [Cont 1] | +----------+ |
+
+| | [Cont 2] | | [Cont 1] | |          | |  | |          | | [Cont 2] | +----------+ |
+
+| | [Cont 3] | |          | | [Cont 2] | |  | | [Cont 2] | | [Cont 3] | |  Pod 4   | |
+
+| +----------+ +----------+ +----------+ |  | +----------+ +----------+ | [Cont 1] | |
+
+|                                        |  |                           +----------+ |
+
+|     +----------------------------+     |  |     +----------------------------+     |
+
+|     |           Docker           |     |  |     |           Docker           |     |
+
+|     +----------------------------+     |  |     +----------------------------+     |
+
+|     +------------+  +------------+     |  |     +------------+  +------------+     |
+
+|     |  kubelet   |  | kube-proxy |     |  |     |  kubelet   |  | kube-proxy |     |
+
+|     +------------+  +------------+     |  |     +------------+  +------------+     |
+
++----------------------------------------+  +----------------------------------------+
+
+
+
+(Note: [Cont 1], [Cont 2], [Cont 3] represent Container 1, Container 2, Container 3)
+
+
+
+
+
+================================================================================
+
+                                ONE-LINE NOTES
+
+================================================================================
+
+
+
+--- User Interfaces ---
+
+* UI (Dashboard): A web-based graphical interface used to deploy, manage, and monitor Kubernetes clusters visually.
+
+* CLI (kubectl): The command-line tool used by administrators and developers to interact with and control the Kubernetes cluster.
+
+
+
+--- Control Plane (The Brain) ---
+
+* Control Plane: The central management layer that makes global decisions about the cluster and responds to cluster events.
+
+* API Server: The front-end gateway of the Control Plane that validates, processes, and routes all internal and external REST requests.
+
+* Scheduler: Watches for newly created Pods with no assigned node and selects the best Worker Node for them to run on.
+
+* Controller-Manager: Runs background controller processes that continuously regulate the cluster to match the desired state.
+
+* etcd: A consistent, highly available key-value store that serves as Kubernetes' single source of truth for all cluster data.
+
+
+
+--- Worker Nodes (The Muscle) ---
+
+* Worker Node: A physical or virtual machine that runs your containerized applications and reports back to the Control Plane.
+
+* Pod: The smallest deployable unit in Kubernetes that encapsulates one or more tightly coupled containers sharing storage and network.
+
+* Container: A lightweight, standalone executable package containing an application and all of its dependencies.
+
+* Docker (Container Runtime): The underlying software responsible for pulling container images and running containers on the node.
+
+* kubelet: An agent running on each Worker Node that communicates with the API Server and ensures containers are running in their Pods.
+
+* kube-proxy: A network proxy on each Worker Node that maintains network rules and handles traffic routing to and from Pods.
+
+
+Advantages
+==============
+==>self healing : If any container get crashed or major issue then it will be replaced with container.
+==>auto scaling : Based on demand, containers get crashed count will increase and decrease
+==>Load Balancing : Load will be distributed among all container and running
+
+Command
+=========
+==>To make cluster
+	$ eksctl create cluster   --name telsko   --region ap-south-1   --node-type 
+      t3.small  --nodes 2   --zones ap-south-1a,ap-south-1b
+
+==>verify creation 
+ $ eksctl get cluster --region ap-south-1
+
+==>To delete cluster
+ $ eksctl delete cluster \
+  --name telsko \
+  --region ap-south-1
+
+==>Verify deletion
+  & aws eks list-clusters --region ap-south-1
+
+
+EKS – Universal Command Cheat Sheet
+====================================
+==>Create EKS cluster :
+ $ eksctl create cluster \
+  --name <CLUSTER_NAME> \
+  --region <AWS_REGION> \
+  --node-type <INSTANCE_TYPE> \
+  --nodes <NODE_COUNT> \
+  --zones <AVAILABILITY_ZONES>
+
+
+==>Example:
+ $ eksctl create cluster \
+  --name telsko \
+  --region ap-south-1 \
+  --node-type t3.small \
+  --nodes 2 \
+  --zones ap-south-1a,ap-south-1b
+
+
+==>Verify cluster creation
+ $ eksctl get cluster --region <AWS_REGION>
+
+
+==> Check cluster status
+ $ aws eks describe-cluster \
+  --name <CLUSTER_NAME> \
+  --region <AWS_REGION> \
+  --query "cluster.status"
+
+
+==>Connect kubectl to EKS
+ $ aws eks update-kubeconfig \
+  --name <CLUSTER_NAME> \
+  --region <AWS_REGION>
+
+
+==>Verify worker nodes
+ $ kubectl get nodes
+
+
+==>Check Kubernetes pods
+ $ kubectl get pods -A
+
+
+==>Delete EKS cluster
+ $ eksctl delete cluster \
+  --name <CLUSTER_NAME> \
+  --region <AWS_REGION>
+
+
+==>Verify cluster deletion
+ $ aws eks list-clusters --region <AWS_REGION>
+
+
+
+Universal variables
+===================
+Placeholder							Example
+------------------------------------------------
+<CLUSTER_NAME>						telsko
+<AWS_REGION>						ap-south-1
+<INSTANCE_TYPE>						t3.small
+<NODE_COUNT>						2
+<AVAILABILITY_ZONES>				ap-south-1a,ap-south-1b
+
+==>Remember:
+	- eksctl → Create and manage EKS clusters.
+	- aws eks → Manage AWS EKS configuration.
+	- kubectl → Manage Kubernetes resources.
