@@ -1,4 +1,4 @@
-Kubernative
+ Kubernative
 ============
 ==>it is free and open source
 ==>Developed by google and curently maintained by cncf (cloud native computing fondation)->go programing lang used to maintain this
